@@ -1,25 +1,26 @@
 {
-  "version": 13,
-  "apps_pinned": true,
+  "$schema": "https://homelab-ngx.com/schema/stack-1.json",
+  "version": "1.0",
   "name": "homarr",
   "nixpkgs": "nixos-unstable",
-  "icon": "homarr",
-  "routes": [{ "host": "homarr", "port": 7575 }],
-  "containers": true,
+  "apps_pinned": true,
+  "services": [{ "unit": "podman-homarr.service", "icon": "homarr" }],
+  "grants": {
+    "routes": [{ "host": "homarr", "port": 7575 }],
+    "containers": true
+  },
   "variables": [
     {
       "name": "OIDC_ISSUER_URL",
       "kind": "env",
-      "description": "Your OIDC provider's issuer URL, such as https://auth.example.com. Set it with the two below to sign in through the provider.",
-      "required": false
+      "description": "Your OIDC provider's issuer URL, such as https://auth.example.com. Set it with the two below to sign in through the provider."
     },
-    { "name": "OIDC_CLIENT_ID", "kind": "env", "description": "The client ID the provider gave Homarr.", "required": false },
-    { "name": "OIDC_CLIENT_SECRET", "kind": "secret", "description": "The client secret the provider gave Homarr.", "required": false },
+    { "name": "OIDC_CLIENT_ID", "kind": "env", "description": "The client ID the provider gave Homarr." },
+    { "name": "OIDC_CLIENT_SECRET", "kind": "secret", "description": "The client secret the provider gave Homarr." },
     {
       "name": "SECRET_ENCRYPTION_KEY",
       "kind": "secret",
-      "description": "The key that encrypts the passwords and API keys Homarr stores, 64 hex characters. Unset, the stack makes one at its first start and keeps it. Those secrets can't be read without it.",
-      "required": false
+      "description": "The key that encrypts the passwords and API keys Homarr stores, 64 hex characters. Unset, the stack makes one at its first start and keeps it. Those secrets can't be read without it."
     }
   ],
   "backup": {
@@ -37,11 +38,5 @@
       { "label": "Encryption key", "path": "/var/lib/homarr-secrets" }
     ]
   },
-  "health": {
-    "units": ["podman-homarr.service"],
-    "http": { "port": 7575, "path": "/api/health/live" }
-  },
-  "services": [
-    { "unit": "podman-homarr.service", "icon": "homarr" }
-  ]
+  "health": { "http": { "port": 7575, "path": "/api/health/live" } }
 }
