@@ -1,10 +1,19 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "homarr",
+  "description": "Homarr dashboard with boards, app links and service integrations.",
   "nixpkgs": "nixos-unstable",
   "apps_pinned": true,
-  "services": [{ "unit": "podman-homarr.service", "icon": "homarr" }],
+  "services": [
+    {
+      "unit": "podman-homarr.service",
+      "label": "Homarr",
+      "description": "Self-hosted dashboard with service integrations, built-in icons and drag-and-drop editing.",
+      "upstream": "https://homarr.dev",
+      "icon": "homarr"
+    }
+  ],
   "grants": {
     "routes": [{ "host": "homarr", "port": 7575 }],
     "containers": true
