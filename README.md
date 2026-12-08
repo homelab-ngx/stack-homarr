@@ -145,6 +145,12 @@ as the key: it opens every API key in it.
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
 
+Homarr dashboard with boards, app links and service integrations.
+
+## Services
+
+- [Homarr](https://homarr.dev) (`podman-homarr.service`): Self-hosted dashboard with service integrations, built-in icons and drag-and-drop editing.
+
 ## Grants
 
 You approve each of these before the stack starts.
@@ -180,7 +186,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `podman-homarr.service` is active.
 - Port 7575 answers at `/api/health/live`.
 
-Manifest version 1.0, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
