@@ -97,8 +97,7 @@ in
   };
 
   virtualisation.oci-containers.containers.homarr = {
-    # v2.16.0
-    image = "ghcr.io/homarr-labs/homarr@sha256:8f697d0d94c04170708d2ea0aa42420ace43ad741639dcb325e232bc1c8bcabc";
+    image = "ghcr.io/homarr-labs/homarr:v2.16.0@sha256:8f697d0d94c04170708d2ea0aa42420ace43ad741639dcb325e232bc1c8bcabc";
     ports = [ "${toString port}:7575" ];
     volumes = [ "${dataDir}:/appdata" ];
     environment = {
